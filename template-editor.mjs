@@ -1,7 +1,7 @@
 import { loadRenderer, rendererAssets } from './libraries.mjs';
-import { plannerPeriods, createPlanner } from './planner-pdf.mjs';
-import { createSketch } from './sketch-pdf.mjs';
-import { copyrightText } from './copyright.mjs';
+import { plannerPeriods, createPlanner } from './planner-pdf.mjs?v=d6ffed68';
+import { createSketch } from './sketch-pdf.mjs?v=c6ed000d';
+import { copyrightText } from './copyright.mjs?v=1ea76d48';
 
 // Drafts belong to this tab and survive switches between tools.
 const drafts = new Map();

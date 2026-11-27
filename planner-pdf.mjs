@@ -1,5 +1,5 @@
 import { PDFLib } from './libraries.mjs';
-import { copyrightText } from './copyright.mjs';
+import { copyrightText } from './copyright.mjs?v=1ea76d48';
 
 const { PDFDocument, StandardFonts, grayscale } = PDFLib;
 const DAY = 86_400_000;

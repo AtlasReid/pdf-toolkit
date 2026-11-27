@@ -1,5 +1,5 @@
 import { PDFLib } from './libraries.mjs';
-import { copyrightText } from './copyright.mjs';
+import { copyrightText } from './copyright.mjs?v=1ea76d48';
 
 const mm = 72 / 25.4;
 const paper = [210 * mm, 297 * mm];

@@ -1,4 +1,4 @@
-import { copyrightText } from './copyright.mjs';
+import { copyrightText } from './copyright.mjs?v=1ea76d48';
 
 const tools = {
   merge: { title: 'Merge PDFs', description: 'Combine two or more PDFs into a single document.', action: 'Merge PDFs' },
@@ -77,7 +77,7 @@ async function showTool(key) {
   if (template) {
     editor.textContent = 'Loading template…';
     try {
-      const { mountTemplateEditor } = await import('./template-editor.mjs');
+      const { mountTemplateEditor } = await import('./template-editor.mjs?v=33cc2fcf');
       if (revision === navigationRevision) unmountEditor = mountTemplateEditor(editor, key);
     } catch {
       if (revision === navigationRevision) editor.textContent = 'The template could not load. Refresh the page to try again.';

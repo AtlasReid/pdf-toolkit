@@ -29,3 +29,5 @@ python -m http.server 8000 --bind 127.0.0.1
 ```
 
 There is no build step. Third-party libraries and their licence notices are included in `vendor/`.
+
+The page links to its stylesheets and scripts with versioned URLs so returning browsers can pick up a release immediately after loading its HTML. When editing a versioned file, update its `?v=` value in the referring files to the first eight characters of `git hash-object <file>`. Work from dependencies back to `index.html`.
