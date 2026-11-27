@@ -5,6 +5,8 @@ const tools = {
   flatten: { title: 'Flatten to image', description: 'Turn each page into an image, including the visible form values.', action: 'Flatten PDF' },
   watermark: { title: 'Add watermark', description: 'Place a text watermark on every page of your PDF.', action: 'Add watermark' },
   metadata: { title: 'Remove metadata', description: 'Erase document properties and embedded XMP metadata.', action: 'Remove metadata' },
+  planner: { title: 'Agenda planner', description: 'Build a dated monthly or weekly planner for A4 landscape printing.', template: true },
+  sketch: { title: 'Sketch paper', description: 'Set the pattern and spacing for your next sheet of A4 sketch paper.', template: true },
 };
 
 const $ = selector => document.querySelector(selector);
@@ -18,6 +20,8 @@ const notice = $('#notice');
 const resultPanel = $('#result');
 const states = new Map();
 let active;
+let unmountEditor;
+let navigationRevision = 0;
 
 function current() { return states.get(active); }
 
@@ -52,13 +56,11 @@ function clearResult(state) {
   state.error = false;
 }
 
-function showTool(key) {
+async function showTool(key) {
   if (!Object.hasOwn(tools, key)) key = 'merge';
+  const revision = ++navigationRevision;
+  if (unmountEditor) { unmountEditor(); unmountEditor = null; }
   active = key;
-  if (!states.has(key)) states.set(key, {
-    files: [], options: { splitMode: 'each', pages: '', format: 'pdf', quality: 'lossless', text: '', position: 'diagonal', opacity: 0.3 },
-    message: '', error: false, busy: false, output: null,
-  });
   document.querySelectorAll('[data-tool]').forEach(link => {
     if (link.dataset.tool === key) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
@@ -66,6 +68,24 @@ function showTool(key) {
   $('#tool-title').textContent = tools[key].title;
   $('#tool-description').textContent = tools[key].description;
   $('#active-icon').setAttribute('href', '#tool-' + key);
+  const template = Boolean(tools[key].template);
+  const editor = $('#template-editor');
+  editor.hidden = !template;
+  $('#file-workspace').hidden = $('#file-actions').hidden = template;
+  if (template) {
+    editor.textContent = 'Loading template…';
+    try {
+      const { mountTemplateEditor } = await import('./template-editor.mjs');
+      if (revision === navigationRevision) unmountEditor = mountTemplateEditor(editor, key);
+    } catch {
+      if (revision === navigationRevision) editor.textContent = 'The template could not load. Refresh the page to try again.';
+    }
+    return;
+  }
+  if (!states.has(key)) states.set(key, {
+    files: [], options: { splitMode: 'each', pages: '', format: 'pdf', quality: 'lossless', text: '', position: 'diagonal', opacity: 0.3 },
+    message: '', error: false, busy: false, output: null,
+  });
   picker.multiple = key === 'merge';
   picker.value = '';
   drop.classList.remove('dragover');

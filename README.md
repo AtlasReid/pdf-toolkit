@@ -13,6 +13,13 @@
 
 Multiple outputs download in a ZIP. Choose an unlocked copy when working with a password-protected document. Merge and split preserve saved form values as fixed page content and omit document bookmarks.
 
+## Printable A4 templates
+
+- **Agenda planner** prints one month, four months in a 2 × 2 grid, or one Monday–Sunday week on each A4 landscape sheet. Choose a date range and add dated entries before downloading, or leave space to write by hand.
+- **Sketch paper** offers ruled lines, a square grid or a dot grid. Set the spacing in millimetres, choose portrait or landscape, and select the number of pages. Monochrome is the default. Turn it off to choose a colour.
+
+Both templates have an optional copyright footer with the current year. Print the PDF at actual size (100%) to keep the selected physical spacing.
+
 ## Run locally
 
 The toolkit is a static site. With Python 3 installed, run this command from the repository root and open [the local site](http://127.0.0.1:8000/).
