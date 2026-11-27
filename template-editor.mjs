@@ -1,6 +1,7 @@
 import { loadRenderer, rendererAssets } from './libraries.mjs';
 import { plannerPeriods, createPlanner } from './planner-pdf.mjs';
 import { createSketch } from './sketch-pdf.mjs';
+import { copyrightText } from './copyright.mjs';
 
 // Drafts belong to this tab and survive switches between tools.
 const drafts = new Map();
@@ -69,11 +70,10 @@ export function mountTemplateEditor(container, key) {
   const generate = planner ? createPlanner : createSketch;
   const draft = drafts.get(key) || newDraft(key);
   drafts.set(key, draft);
-  const year = new Date().getFullYear();
   container.innerHTML = `<form class="template-form" novalidate>
     <div class="template-controls">${planner ? plannerControls : sketchControls}
       <label class="template-check copyright-check"><input name="footer" type="checkbox">
-        <span>Include footer <small>© Atlas Reid 2025–${year}</small></span></label>
+        <span>Include footer <small>${copyrightText()}</small></span></label>
     </div>
     <section id="template-preview" class="template-preview" aria-labelledby="preview-title">
       <div class="preview-toolbar"><h3 id="preview-title">Preview</h3>

@@ -1,4 +1,5 @@
 import { PDFLib } from './libraries.mjs';
+import { copyrightText } from './copyright.mjs';
 
 const { PDFDocument, StandardFonts, grayscale } = PDFLib;
 const DAY = 86_400_000;
@@ -290,7 +291,7 @@ export async function createPlanner(options, pageIndex) {
     title: await pdf.embedFont(StandardFonts.TimesRoman),
   };
   const type = noteTypesetter(pdf, fonts.regular);
-  const footer = '© Atlas Reid 2025–' + new Date().getFullYear();
+  const footer = copyrightText();
   for (const sheet of pageIndex === undefined ? sheets : [sheets[pageIndex]]) {
     const page = pdf.addPage([WIDTH, HEIGHT]);
     if (!compact) header(page, periodTitle(sheet[0], monthly), monthly ? 'MONTHLY PLANNER' : 'WEEKLY PLANNER', fonts);

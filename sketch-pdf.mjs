@@ -1,4 +1,5 @@
 import { PDFLib } from './libraries.mjs';
+import { copyrightText } from './copyright.mjs';
 
 const mm = 72 / 25.4;
 const paper = [210 * mm, 297 * mm];
@@ -72,7 +73,7 @@ export async function createSketch(options = {}, pageIndex) {
   const [width, height] = orientation === 'portrait' ? paper : [paper[1], paper[0]];
   const commands = patternCommands(width, height, { style, spacing, mono, color, footer });
   const pattern = pdf.context.register(pdf.context.flateStream(commands));
-  const footerText = '© Atlas Reid 2025–' + new Date().getFullYear();
+  const footerText = copyrightText();
   const font = footer ? await pdf.embedFont(PDFLib.StandardFonts.Helvetica) : null;
   const count = pageIndex === undefined ? pages : 1;
   for (let i = 0; i < count; i++) {

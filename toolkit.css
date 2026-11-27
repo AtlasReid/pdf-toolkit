@@ -88,6 +88,7 @@ button { cursor: pointer; }
 .hint, .page-footer span, .page-footer button { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; color: var(--muted); }
 .hint .icon, .page-footer .icon { width: 15px; height: 15px; }
 .page-footer { display: flex; justify-content: space-between; align-items: baseline; gap: 15px; margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--rule); }
+.footer-credits { display: flex; flex-wrap: wrap; gap: 4px 20px; }
 .page-footer button { padding: 5px 0; border: 0; background: transparent; }
 .page-footer button:hover { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
 .files { padding: 0; margin: 0; list-style: none; }
@@ -152,6 +153,7 @@ dialog p { margin-top: 13px; font-size: 15px; }
   .hint .icon { width: 13px; height: 15px; }
   .run { flex-shrink: 0; min-height: 42px; padding-inline: 11px; font-size: 13px; }
   .page-footer { margin-top: 22px; padding-top: 10px; align-items: center; flex-wrap: wrap; }
+  .footer-credits { display: grid; }
   .page-footer button { min-height: 40px; }
   .file-button { width: 34px; height: 42px; }
   .file-actions { gap: 2px; }

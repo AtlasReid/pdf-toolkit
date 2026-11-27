@@ -1,3 +1,5 @@
+import { copyrightText } from './copyright.mjs';
+
 const tools = {
   merge: { title: 'Merge PDFs', description: 'Combine two or more PDFs into a single document.', action: 'Merge PDFs' },
   split: { title: 'Split PDF', description: 'Separate every page, or extract the pages you choose.', action: 'Split PDF' },
@@ -310,4 +312,5 @@ for (const type of ['dragover', 'drop']) window.addEventListener(type, event => 
 });
 window.addEventListener('hashchange', () => { if (location.hash !== '#workspace') showTool(location.hash.slice(1)); });
 $('#about').addEventListener('click', () => $('#about-dialog').showModal());
+$('#site-copyright').textContent = copyrightText();
 showTool(location.hash.slice(1));
