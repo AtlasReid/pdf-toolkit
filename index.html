@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F8F7F3">
+  <meta name="description" content="Merge, split, compress, flatten, watermark and clean PDFs in your browser with the Atlas Reid PDF toolkit.">
+  <title>PDF toolkit · Atlas Reid</title>
+  <link rel="icon" type="image/svg+xml" href="./toolkit.svg">
+  <link rel="stylesheet" href="./toolkit.css">
+  <script type="module" src="./toolkit.mjs"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="tool-merge" viewBox="0 0 24 24"><path d="M7 19H4V4h10v3M10 7h7l4 4v10H10zM17 7v4h4"/></symbol>
+      <symbol id="tool-split" viewBox="0 0 24 24"><path d="M3 7h6v12H3zM15 5h6v12h-6zM12 3v2m0 3v2m0 3v2m0 3v2"/></symbol>
+      <symbol id="tool-compress" viewBox="0 0 24 24"><path d="M3 4l6 6m-5 0h5V5M21 20l-6-6m5 0h-5v5M14 4h6v6M4 14v6h6"/></symbol>
+      <symbol id="tool-flatten" viewBox="0 0 24 24"><path d="m3 8 9-5 9 5-9 5zM3 12l9 5 9-5M3 16l9 5 9-5"/></symbol>
+      <symbol id="tool-watermark" viewBox="0 0 24 24"><path d="M9 11c0-2-1-3.9-1-5a4 4 0 0 1 8 0c0 1.1-1 3-1 5v1l3 1.5a3 3 0 0 1 2 2.8V18H4v-1.7a3 3 0 0 1 2-2.8L9 12zM5 21h14"/></symbol>
+      <symbol id="tool-metadata" viewBox="0 0 24 24"><path d="M12 20H5V3h10l4 4v4M14 3v5h5M8 11h5M8 14h3m3 6-2-2 5-6 4 3-4 5zm0 0h7"/></symbol>
+      <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+      <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+      <symbol id="up" viewBox="0 0 24 24"><path d="m6 14 6-6 6 6"/></symbol>
+      <symbol id="down" viewBox="0 0 24 24"><path d="m6 10 6 6 6-6"/></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="folder" viewBox="0 0 24 24"><path d="M3 7V5h6l2 2h9v3M2 10h20l-3 9H4z"/></symbol>
+      <symbol id="file" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v5h5M8 13h8M8 16h5"/></symbol>
+      <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11.5v5M12 7.5v.1"/></symbol>
+      <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v11m-4-4 4 4 4-4M4 16v4h16v-4"/></symbol>
+      <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    </defs>
+  </svg>
+  <a class="skip" href="#workspace">Skip to workspace</a>
+  <header class="masthead">
+    <div class="topline">
+      <a class="brand" href="https://atlasreid.com/" aria-label="Atlas Reid home">Atlas Reid<span>.</span></a>
+      <span class="local"><svg class="icon" aria-hidden="true"><use href="#lock"/></svg> On-device processing</span>
+    </div>
+    <div class="intro">
+      <h1>PDF toolkit</h1>
+      <p>A workspace for your everyday PDF tasks.</p>
+      <img class="paper-study" src="./paper-study.svg" alt="" width="318" height="148">
+    </div>
+  </header>
+  <main class="layout">
+    <nav class="tools" aria-label="PDF tools">
+      <h2>Tools</h2>
+      <div id="tool-list">
+        <a href="#merge" data-tool="merge" aria-current="page"><svg class="icon"><use href="#tool-merge"/></svg>Merge PDFs</a>
+        <a href="#split" data-tool="split"><svg class="icon"><use href="#tool-split"/></svg>Split PDF</a>
+        <a href="#compress" data-tool="compress"><svg class="icon"><use href="#tool-compress"/></svg>Compress PDF</a>
+        <a href="#flatten" data-tool="flatten"><svg class="icon"><use href="#tool-flatten"/></svg>Flatten to image</a>
+        <a href="#watermark" data-tool="watermark"><svg class="icon"><use href="#tool-watermark"/></svg>Add watermark</a>
+        <a href="#metadata" data-tool="metadata"><svg class="icon"><use href="#tool-metadata"/></svg>Remove metadata</a>
+      </div>
+    </nav>
+    <section class="workspace" id="workspace" aria-labelledby="tool-title" tabindex="-1">
+      <header class="tool-heading">
+        <span class="tool-icon"><svg class="icon" aria-hidden="true"><use id="active-icon" href="#tool-merge"/></svg></span>
+        <div><h2 id="tool-title">Merge PDFs</h2><p id="tool-description">Combine two or more PDFs into a single document.</p></div>
+      </header>
+      <div class="workbody">
+        <input class="visually-hidden" type="file" id="file-input" accept=".pdf,application/pdf" aria-label="Choose PDF files" multiple tabindex="-1">
+        <div class="drop" id="drop">
+          <svg class="drop-art" viewBox="0 0 100 76" fill="none" aria-hidden="true">
+            <ellipse cx="50" cy="69" rx="32" ry="3" fill="#dfe3d8"/>
+            <g transform="rotate(-14 43 39)"><path d="M25 13h30l8 9v39H25z" fill="#dde6d6" stroke="#94a68e" stroke-width="1.5"/><path d="M31 23h14m-14 6h17" stroke="#a2b59e" stroke-width="1.5"/></g>
+            <g transform="rotate(8 55 38)"><path d="M38 6h23l11 11v44H38z" fill="#fffefa" stroke="#58715b" stroke-width="1.7"/><path d="M61 6v12h11M45 25h17m-17 5h14m-14 5h9" stroke="#80947d" stroke-width="1.5"/></g>
+            <rect x="54" y="42" width="27" height="25" rx="6" fill="#426345" stroke="#f4f5ed" stroke-width="2"/><path d="M67.5 60V49m-4.5 4.5 4.5-4.5 4.5 4.5" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h3 id="drop-title">Drop your PDFs here</h3>
+          <p class="drop-description" id="drop-description">or browse files on your device</p>
+          <button class="choose" id="choose" type="button"><svg class="icon" aria-hidden="true"><use href="#folder"/></svg><span>Choose PDFs</span></button>
+        </div>
+        <ol class="files" id="files" aria-label="Selected files"></ol>
+        <div id="options" class="options"></div>
+        <p id="notice" role="status" aria-live="polite" aria-atomic="true"></p>
+        <section id="result" class="result" aria-label="Download result" hidden></section>
+      </div>
+      <footer class="workspace-footer">
+        <span class="hint"><svg class="icon" aria-hidden="true"><use href="#info"/></svg><span id="hint">Choose at least two PDFs to merge.</span></span>
+        <button type="button" id="run" class="run" disabled><span>Merge PDFs</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+      </footer>
+    </section>
+  </main>
+  <footer class="page-footer"><span><svg class="icon" aria-hidden="true"><use href="#lock"/></svg> Your files stay on this device.</span><button id="about" type="button">About this toolkit <svg class="icon" aria-hidden="true"><use href="#info"/></svg></button></footer>
+  <dialog id="about-dialog" aria-labelledby="about-heading"><h2 id="about-heading">About this toolkit</h2><p>All six tools run in your browser. Your PDFs and their contents stay on this device. Downloads are new files, so you can keep your originals.</p><p>Selections stay in memory while this page is open. Reloading or closing the page clears them. Large documents can take longer on phones.</p><form method="dialog"><button class="choose">Close</button></form></dialog>
+  <noscript><p class="no-script">Enable JavaScript in your browser to process PDFs on this device.</p></noscript>
+</body>
+</html>
