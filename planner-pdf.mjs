@@ -292,6 +292,7 @@ export async function createPlanner(options, pageIndex) {
   };
   const type = noteTypesetter(pdf, fonts.regular);
   const footer = copyrightText();
+  const footerX = WIDTH - 10 * 72 / 25.4 - fonts.regular.widthOfTextAtSize(footer, 8);
   for (const sheet of pageIndex === undefined ? sheets : [sheets[pageIndex]]) {
     const page = pdf.addPage([WIDTH, HEIGHT]);
     if (!compact) header(page, periodTitle(sheet[0], monthly), monthly ? 'MONTHLY PLANNER' : 'WEEKLY PLANNER', fonts);
@@ -300,10 +301,7 @@ export async function createPlanner(options, pageIndex) {
     } else {
       await weekRows(page, sheet[0], range, fonts, events, type);
     }
-    if (options.footer !== false) {
-      const x = WIDTH - 10 * 72 / 25.4 - fonts.regular.widthOfTextAtSize(footer, 8);
-      page.drawText(footer, { x, y: 9 * 72 / 25.4, font: fonts.regular, size: 8, color: MUTED });
-    }
+    page.drawText(footer, { x: footerX, y: 9 * 72 / 25.4, font: fonts.regular, size: 8, color: MUTED });
   }
   return new Blob([await pdf.save()], { type: 'application/pdf' });
 }

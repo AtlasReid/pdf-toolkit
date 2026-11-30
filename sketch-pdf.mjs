@@ -8,9 +8,9 @@ const margin = 10 * mm;
 // Keep PDF operands compact while retaining sub-micron coordinate precision.
 const pt = value => String(Number(value.toFixed(4)));
 
-function patternCommands(width, height, { style, spacing, mono, color, footer }) {
+function patternCommands(width, height, { style, spacing, mono, color }) {
   const step = spacing * mm;
-  const bottom = (footer ? 18 : 10) * mm;
+  const bottom = 18 * mm;
   const columns = Math.floor((width - 2 * margin) / step);
   const rows = Math.floor((height - margin - bottom) / step);
   const x0 = (width - columns * step) / 2;
@@ -56,7 +56,7 @@ function patternCommands(width, height, { style, spacing, mono, color, footer })
 export async function createSketch(options = {}, pageIndex) {
   const {
     style = 'grid', spacing = 5, mono = true, color = '#8ca38e',
-    orientation = 'portrait', pages = 1, footer = true,
+    orientation = 'portrait', pages = 1,
   } = options;
   if (!['grid', 'dot', 'line'].includes(style)) throw new Error('Choose a sketch paper style.');
   if (!Number.isFinite(spacing) || spacing < 2 || spacing > 20 || !Number.isInteger(spacing * 2)) {
@@ -71,20 +71,18 @@ export async function createSketch(options = {}, pageIndex) {
 
   const pdf = await PDFLib.PDFDocument.create({ updateMetadata: false });
   const [width, height] = orientation === 'portrait' ? paper : [paper[1], paper[0]];
-  const commands = patternCommands(width, height, { style, spacing, mono, color, footer });
+  const commands = patternCommands(width, height, { style, spacing, mono, color });
   const pattern = pdf.context.register(pdf.context.flateStream(commands));
   const footerText = copyrightText();
-  const font = footer ? await pdf.embedFont(PDFLib.StandardFonts.Helvetica) : null;
+  const font = await pdf.embedFont(PDFLib.StandardFonts.Helvetica);
+  const footerX = width - margin - font.widthOfTextAtSize(footerText, 8);
   const count = pageIndex === undefined ? pages : 1;
   for (let i = 0; i < count; i++) {
     const page = pdf.addPage([width, height]);
     page.node.addContentStream(pattern);
-    if (footer) {
-      page.drawText(footerText, {
-        x: width - margin - font.widthOfTextAtSize(footerText, 8), y: 9 * mm,
-        font, size: 8, color: PDFLib.grayscale(0.4),
-      });
-    }
+    page.drawText(footerText, {
+      x: footerX, y: 9 * mm, font, size: 8, color: PDFLib.grayscale(0.4),
+    });
   }
   return new Blob([await pdf.save()], { type: 'application/pdf' });
 }

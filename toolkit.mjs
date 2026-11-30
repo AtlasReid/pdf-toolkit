@@ -77,7 +77,7 @@ async function showTool(key) {
   if (template) {
     editor.textContent = 'Loading template…';
     try {
-      const { mountTemplateEditor } = await import('./template-editor.mjs?v=33cc2fcf');
+      const { mountTemplateEditor } = await import('./template-editor.mjs?v=9c93ec01');
       if (revision === navigationRevision) unmountEditor = mountTemplateEditor(editor, key);
     } catch {
       if (revision === navigationRevision) editor.textContent = 'The template could not load. Refresh the page to try again.';

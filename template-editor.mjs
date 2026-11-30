@@ -1,7 +1,6 @@
 import { loadRenderer, rendererAssets } from './libraries.mjs';
-import { plannerPeriods, createPlanner } from './planner-pdf.mjs?v=d6ffed68';
-import { createSketch } from './sketch-pdf.mjs?v=c6ed000d';
-import { copyrightText } from './copyright.mjs?v=1ea76d48';
+import { plannerPeriods, createPlanner } from './planner-pdf.mjs?v=90672a04';
+import { createSketch } from './sketch-pdf.mjs?v=49633f84';
 
 // Drafts belong to this tab and survive switches between tools.
 const drafts = new Map();
@@ -11,11 +10,11 @@ function localISO(date) {
 }
 
 function newDraft(key) {
-  if (key === 'sketch') return { style: 'grid', spacing: 5, color: '#849b91', mono: true, orientation: 'portrait', pages: 1, footer: true };
+  if (key === 'sketch') return { style: 'grid', spacing: 5, color: '#849b91', mono: true, orientation: 'portrait', pages: 1 };
   const now = new Date();
   const start = new Date(now.getFullYear(), now.getMonth(), 1);
   const end = new Date(now.getFullYear(), now.getMonth() + 4, 0);
-  return { view: 'month', monthsPerPage: 1, start: localISO(start), end: localISO(end), entries: [], footer: true };
+  return { view: 'month', monthsPerPage: 1, start: localISO(start), end: localISO(end), entries: [] };
 }
 
 function choice(name, value, label, swatch = '') {
@@ -71,10 +70,7 @@ export function mountTemplateEditor(container, key) {
   const draft = drafts.get(key) || newDraft(key);
   drafts.set(key, draft);
   container.innerHTML = `<form class="template-form" novalidate>
-    <div class="template-controls">${planner ? plannerControls : sketchControls}
-      <label class="template-check copyright-check"><input name="footer" type="checkbox">
-        <span>Include footer <small>${copyrightText()}</small></span></label>
-    </div>
+    <div class="template-controls">${planner ? plannerControls : sketchControls}</div>
     <section id="template-preview" class="template-preview" aria-labelledby="preview-title">
       <div class="preview-toolbar"><h3 id="preview-title">Preview</h3>
         <div class="preview-pagination"><button id="preview-prev" type="button" aria-label="Previous preview page">‹</button>
@@ -165,7 +161,6 @@ export function mountTemplateEditor(container, key) {
       draft.color = controls.color.value;
       draft.mono = controls.mono.checked;
     }
-    draft.footer = controls.footer.checked;
   }
 
   function releaseDownload() {

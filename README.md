@@ -18,7 +18,7 @@ Multiple outputs download in a ZIP. Choose an unlocked copy when working with a 
 - **Agenda planner** prints one month, four months in a 2 × 2 grid, or one Monday–Sunday week on each A4 landscape sheet. Choose a date range and add dated entries before downloading, or leave space to write by hand.
 - **Sketch paper** offers ruled lines, a square grid or a dot grid. Set the spacing in millimetres, choose portrait or landscape, and select the number of pages. Monochrome is the default. Turn it off to choose a colour.
 
-Both templates have an optional copyright footer with the current year. Print the PDF at actual size (100%) to keep the selected physical spacing.
+Every planner and sketch-paper page includes the © Kai Atlas Reid credit, with the year range running from 2025 to the current year. Print the PDF at actual size (100%) to keep the selected physical spacing.
 
 ## Run locally
 
